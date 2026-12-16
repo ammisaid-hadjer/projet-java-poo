@@ -17,6 +17,7 @@ public class Utilisateur {
     public int getAge() {
         return age;
     }
+    
     public String getType(){
         return "Utilisateur";
     }

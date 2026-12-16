@@ -1,5 +1,5 @@
 package Velo;
-public abstract class Velo {
+public abstract class Velo implements Louable {
     private String idVelo;
     protected String marque;
     protected boolean disponible;
@@ -27,5 +27,37 @@ public abstract class Velo {
 
     public double getTarifHoraire() {
         return tarifHoraire;
+    }
+
+    public abstract String getCategorie();
+
+    @Override
+    public void louer(String idAbonne) {
+        if (disponible) {
+            disponible = false;
+            System.out.println("Vélo " + idVelo + " loué par l'abonné " + idAbonne);
+        } else {
+            System.out.println("Vélo " + idVelo + " non disponible pour la location.");
+        }
+    }
+
+    @Override
+    public void retourner() {
+        if (!disponible) {
+            disponible = true;
+            System.out.println("Vélo " + idVelo + " retourné.");
+        } else {
+            System.out.println("Vélo " + idVelo + " est déjà disponible.");
+        }
+    }
+
+    @Override
+    public String toString() {
+        return getCategorie() + "{" +
+                "idVelo='" + idVelo + '\'' +
+                ", marque='" + marque + '\'' +
+                ", disponible=" + disponible +
+                ", tarifHoraire=" + tarifHoraire +
+                '}';
     }
 }
