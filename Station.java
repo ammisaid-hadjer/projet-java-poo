@@ -12,7 +12,7 @@ public class Station {
     public Station(String idStation, String nom, int capacite) {
         this.idStation = idStation;
         this.nom = nom;
-        this.capacite= capacite;
+        this.capacite = capacite;
         this.velos = new ArrayList<>();
     }
 
@@ -24,70 +24,50 @@ public class Station {
         return nom;
     }
 
-    public int getCapaciteMax() {
+    public int getCapacite() {
         return capacite;
     }
 
     public List<Velo> getVelos() {
-    return Collections.unmodifiableList(velos);
-}
+        return Collections.unmodifiableList(velos);
+    }
 
-public boolean estPleine() {
-    return velos.size() >= capacite;
-}
+    public boolean estPleine() {
+        return velos.size() >= capacite;
+    }
 
-public int getNombreVelosDisponibles() {
-    int count = 0;
-    for (Velo v : velos) {
-        if (v.isDisponible()) {
-            count++;
+    public boolean estVide() {
+        return velos.isEmpty();
+    }
+
+    public boolean ajouterVelo(Velo v) {
+        if (v == null || estPleine() || velos.contains(v)) {
+            return false;
         }
+        return velos.add(v);
     }
-    return count;
-}
 
-public List<Velo> getVelosDisponibles() {
-    List<Velo> disponibles = new ArrayList<>();
-    for (Velo v : velos) {
-        if (v.isDisponible()) {
-            disponibles.add(v);
+    public Velo retirerVelo(String idVelo) {
+        if (idVelo == null) {
+            return null;
         }
-    }
-    return disponibles;
-}
-
-public boolean ajouterVelo(Velo velo) {
-    if (velo == null || estPleine() || velos.contains(velo)) {
-        return false;
-    }
-    return velos.add(velo);
-}
-
-public boolean retirerVelo(Velo velo) {
-    if (velo == null) {
-        return false;
-    }
-    return velos.remove(velo);
-}
-
-public Velo trouverVeloParId(String idVelo) {
-    if (idVelo == null) {
+        for (int i = 0; i < velos.size(); i++) {
+            Velo v = velos.get(i);
+            if (idVelo.equals(v.getIdVelo())) {
+                return velos.remove(i);
+            }
+        }
         return null;
     }
-    for (Velo v : velos) {
-        if (idVelo.equals(v.getIdVelo())) {
-            return v;
+
+    public void afficherVelos() {
+        System.out.println("Velos a la station " + nom + " (" + idStation + "):");
+        if (estVide()) {
+            System.out.println("Aucun velo present.");
+            return;
+        }
+        for (Velo v : velos) {
+            System.out.println(v);
         }
     }
-    return null;
 }
-
-@Override
-public String toString() {
-    return "Station{" +
-            "idStation='" + idStation + '\'' +
-            ", nom='" + nom + '\'' +
-            ", occupation=" + velos.size() + "/" + capacite +
-            '}';
-}
-} 
