@@ -21,7 +21,7 @@ public abstract class Velo implements Louable {
     }
 
 
-    public boolean isDisponible() {
+    public boolean estDisponible() {
         return disponible;
     }
 
@@ -35,9 +35,9 @@ public abstract class Velo implements Louable {
     public void louer(String idAbonne) {
         if (disponible) {
             disponible = false;
-            System.out.println("Vélo " + idVelo + " loué par l'abonné " + idAbonne);
+            System.out.println("velo " + idVelo + " loue par l'abonne " + idAbonne);
         } else {
-            System.out.println("Vélo " + idVelo + " non disponible pour la location.");
+            System.out.println("velo " + idVelo + " non disponible pour la location.");
         }
     }
 
@@ -45,9 +45,9 @@ public abstract class Velo implements Louable {
     public void retourner() {
         if (!disponible) {
             disponible = true;
-            System.out.println("Vélo " + idVelo + " retourné.");
+            System.out.println("velo " + idVelo + " retourne");
         } else {
-            System.out.println("Vélo " + idVelo + " est déjà disponible.");
+            System.out.println("velo " + idVelo + " est deja disponible");
         }
     }
 

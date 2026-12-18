@@ -5,13 +5,23 @@ import Velo.Velo;
 
 public class Station {
     private String idStation;
-    private String nom;
-    private int capacite;
-    private List<Velo> velos;
+    protected String nom;
+    protected String adresse;
+    protected int capacite;
+    protected List<Velo> velos;
 
     public Station(String idStation, String nom, int capacite) {
         this.idStation = idStation;
         this.nom = nom;
+        this.adresse = "";
+        this.capacite = capacite;
+        this.velos = new ArrayList<>();
+    }
+
+    public Station(String idStation, String nom, String adresse, int capacite) {
+        this.idStation = idStation;
+        this.nom = nom;
+        this.adresse = adresse;
         this.capacite = capacite;
         this.velos = new ArrayList<>();
     }
@@ -22,6 +32,10 @@ public class Station {
 
     public String getNom() {
         return nom;
+    }
+
+    public String getAdresse() {
+        return adresse;
     }
 
     public int getCapacite() {
@@ -41,7 +55,13 @@ public class Station {
     }
 
     public boolean ajouterVelo(Velo v) {
-        if (v == null || estPleine() || velos.contains(v)) {
+        if (v == null) {
+            return false;
+        }
+        if (estPleine()) {
+            return false;
+        }
+        if (velos.contains(v)) {
             return false;
         }
         return velos.add(v);
@@ -58,6 +78,29 @@ public class Station {
             }
         }
         return null;
+    }
+
+    // Remplace un velo deja present dans la station sans modifier sa capacite.
+    public boolean remplacerVelo(Velo nouveau) {
+        if (nouveau == null) return false;
+        for (int i = 0; i < velos.size(); i++) {
+            if (velos.get(i).getIdVelo().equals(nouveau.getIdVelo())) {
+                velos.set(i, nouveau);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return "Station{" +
+                "idStation='" + idStation + '\'' +
+                ", nom='" + nom + '\'' +
+                ", adresse='" + adresse + '\'' +
+                ", capacite=" + capacite +
+                ", nombreVelos=" + velos.size() +
+                '}';
     }
 
     public void afficherVelos() {
